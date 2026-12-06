@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peringatan Dini Gempa: Logika Digital dan Qubit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Peringatan Dini Gempa</h1>
+  <p>Prototipe edukasi: data gempa BMKG diproses lewat gerbang logika digital, lalu disimulasikan sebagai sirkuit kuantum dua qubit.</p>
+  <p class="note">Ini prototipe untuk belajar, bukan sumber peringatan resmi. Informasi gempa dan tsunami yang sah hanya dari BMKG.</p>
+</header>
+
+<section class="scope" aria-label="Seismogram simulasi">
+  <canvas id="cv" role="img" aria-label="Seismogram simulasi, amplitudo mengikuti magnitudo"></canvas>
+  <div class="bar"><div class="lvl" id="lvl">Aman</div><span id="msg"></span></div>
+</section>
+
+<section class="card live" aria-label="Data BMKG">
+  <h2>Data BMKG</h2>
+  <p id="status" aria-live="polite">Memuat data gempa terbaru…</p>
+  <div class="row">
+    <button id="reload">Muat ulang</button>
+    <label class="inline"><input id="auto" type="checkbox" checked> Perbarui otomatis tiap 1 menit</label>
+  </div>
+  <h3>15 gempa M 5.0+ terakhir</h3>
+  <ul id="list" class="list"></ul>
+</section>
+
+<div class="grid">
+  <section class="card" aria-label="Parameter gempa">
+    <h2>Parameter gempa</h2>
+    <p class="hint">Terisi otomatis dari BMKG. Anda bisa mengubahnya untuk simulasi.</p>
+    <label for="m">Magnitudo <output id="mo"></output></label>
+    <input id="m" type="range" min="3" max="9" step="0.1" value="5.2">
+    <label for="d">Kedalaman (km) <output id="do"></output></label>
+    <input id="d" type="range" min="1" max="300" step="1" value="30">
+    <label for="loc">Lokasi pusat gempa</label>
+    <select id="loc"><option value="1">Laut</option><option value="0">Darat</option></select>
+    <label class="chk"><input id="f" type="checkbox"> Getaran terasa kuat (MMI V atau lebih)</label>
+    <div class="presets">
+      <button data-m="4.1" data-d="15" data-l="0" data-f="0">Gempa kecil</button>
+      <button data-m="5.6" data-d="10" data-l="0" data-f="1">Merusak, darat</button>
+      <button data-m="7.4" data-d="25" data-l="1" data-f="1">Laut dangkal besar</button>
+      <button data-m="7.2" data-d="180" data-l="1" data-f="1">Laut dalam</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Lapisan logika digital">
+    <h2>Lapisan 1: logika digital</h2>
+    <div id="gates"></div>
+    <div class="rule" id="rules"></div>
+  </section>
+</div>
+
+<section class="card q" aria-label="Lapisan komputasi kuantum">
+  <h2>Lapisan 2: simulasi kuantum dasar (2 qubit)</h2>
+  <p>Qubit q0 mewakili “gempa merusak”, qubit q1 mewakili “tsunami”. Gerbang CRY membuat tsunami hanya mungkin bila q0 bernilai 1.</p>
+  <div class="circ" id="circ"></div>
+  <button id="run">Ukur ulang 1.000 kali</button>
+  <div class="hist" id="hist" aria-live="polite"></div>
+  <p>Ini simulasi di browser, bukan komputer kuantum asli, dan tidak mengubah level peringatan dari lapisan logika.</p>
+</section>
+
+<footer>Sumber data: <strong>BMKG</strong> (Badan Meteorologi, Klimatologi, dan Geofisika), data.bmkg.go.id.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
